@@ -77,6 +77,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/organizations").hasRole("SUPER_ADMIN")
                         .requestMatchers("/api/v1/audit-logs/**").hasAnyRole("SUPER_ADMIN", "ADMIN", "WORKFLOW_MANAGER")
                         .requestMatchers("/api/v1/reports/**").hasAnyRole("SUPER_ADMIN", "ADMIN", "WORKFLOW_MANAGER")
+                        .requestMatchers("/api/v1/database/**").hasAnyRole("SUPER_ADMIN", "ADMIN")
                         .requestMatchers("/api/v1/**").authenticated()
                         .anyRequest().permitAll()
                 )

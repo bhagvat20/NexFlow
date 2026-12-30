@@ -9,6 +9,10 @@
     height: 100%;
   }
 
+  body {
+    @apply bg-[#F4F7FB] text-slate-900 font-sans;
+  }
+
   * {
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
@@ -28,6 +32,10 @@
 @layer components {
   .card {
     @apply bg-white border border-slate-200/80 rounded-xl shadow-card;
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {

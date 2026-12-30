@@ -10,6 +10,7 @@ import {
   Users,
   BarChart3,
   Settings,
+  Database,
   Bell,
   LogOut,
   Menu,
@@ -84,6 +85,7 @@ export const AppLayout: React.FC = () => {
     { to: '/audit-logs', label: 'Audit Logs', icon: ScrollText, show: isManagerOrAbove },
     { to: '/users', label: 'Users & Orgs', icon: Users, show: isManagerOrAbove },
     { to: '/reports', label: 'Reports', icon: BarChart3, show: isManagerOrAbove },
+    { to: '/database', label: 'Database Explorer', icon: Database, show: isAdmin },
     { to: '/settings', label: 'Settings', icon: Settings, show: true },
   ].filter((i) => i.show);
 
@@ -94,12 +96,12 @@ export const AppLayout: React.FC = () => {
       {/* Brand */}
       <div className="flex h-16 items-center justify-between border-b border-navy-700/80 px-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-md">
-            <Workflow className="h-5 w-5 text-white" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-navy-950 shadow-lg">
+            <Workflow className="h-5 w-5" />
           </div>
           <div>
             <div className="text-base font-extrabold tracking-tight text-white">NexFlow</div>
-            <div className="text-[10px] font-medium uppercase tracking-widest text-blue-300/80">Orchestration</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-teal-400">Orchestration</div>
           </div>
         </div>
         <button className="lg:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(false)}>
@@ -128,8 +130,8 @@ export const AppLayout: React.FC = () => {
               className={({ isActive }) =>
                 `group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-navy-800 hover:text-white'
+                    ? 'bg-teal-600/20 text-teal-300 ring-1 ring-inset ring-teal-500/30'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
                 }`
               }
             >
@@ -156,7 +158,7 @@ export const AppLayout: React.FC = () => {
           </div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-xs font-semibold text-white">{user?.fullName}</div>
-            <div className="truncate text-[11px] text-blue-300">{primaryRole}</div>
+            <div className="truncate text-[11px] text-teal-300">{primaryRole}</div>
           </div>
           <button
             onClick={async () => {
@@ -174,7 +176,7 @@ export const AppLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen overflow-hidden bg-[#F4F7FB]">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{SidebarContent}</aside>
 

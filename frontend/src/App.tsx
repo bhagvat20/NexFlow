@@ -15,6 +15,7 @@ import { AuditLogsPage } from './pages/AuditLogsPage';
 import { UsersPage } from './pages/UsersPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { DatabaseExplorerPage } from './pages/DatabaseExplorerPage';
 
 export const App: React.FC = () => {
   return (
@@ -73,6 +74,14 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute roles={['SUPER_ADMIN', 'ADMIN', 'WORKFLOW_MANAGER']}>
                   <ReportsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/database"
+              element={
+                <ProtectedRoute roles={['SUPER_ADMIN', 'ADMIN']}>
+                  <DatabaseExplorerPage />
                 </ProtectedRoute>
               }
             />

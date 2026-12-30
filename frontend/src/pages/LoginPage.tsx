@@ -38,16 +38,16 @@ export const LoginPage: React.FC = () => {
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-12">
       {/* Left Enterprise Brand Panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-navy-900 p-12 text-white lg:col-span-6 lg:flex">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg">
-            <Workflow className="h-6 w-6 text-white" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-navy-950 shadow-lg">
+            <Workflow className="h-6 w-6" />
           </div>
           <div>
             <div className="text-xl font-extrabold tracking-tight">NexFlow</div>
-            <div className="text-xs font-medium uppercase tracking-widest text-blue-300">
+            <div className="text-xs font-medium uppercase tracking-widest text-teal-400">
               Enterprise Workflow Engine
             </div>
           </div>
@@ -71,7 +71,7 @@ export const LoginPage: React.FC = () => {
               const Icon = f.icon;
               return (
                 <div key={f.title} className="flex items-start gap-3.5 rounded-xl border border-navy-700/80 bg-navy-800/50 p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600/20 text-blue-400">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-500/15 text-teal-400">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
