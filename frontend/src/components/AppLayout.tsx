@@ -96,12 +96,12 @@ export const AppLayout: React.FC = () => {
       {/* Brand */}
       <div className="flex h-16 items-center justify-between border-b border-navy-700/80 px-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-navy-950 shadow-lg">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-lg">
             <Workflow className="h-5 w-5" />
           </div>
           <div>
             <div className="text-base font-extrabold tracking-tight text-white">NexFlow</div>
-            <div className="text-[10px] font-medium uppercase tracking-widest text-teal-400">Orchestration</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-indigo-300">Orchestration</div>
           </div>
         </div>
         <button className="lg:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(false)}>
@@ -176,7 +176,7 @@ export const AppLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#F4F7FB]">
+    <div className="flex h-screen overflow-hidden bg-[#F6F7FB]">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{SidebarContent}</aside>
 

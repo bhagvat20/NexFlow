@@ -72,33 +72,33 @@ public class DataInitializer implements CommandLineRunner {
         Role operatorRole = ensureRole(RoleName.OPERATOR, "Executes assigned manual workflow tasks and updates status");
 
         // 2. Organizations
-        Organization acme = new Organization();
-        acme.setName("Acme Global Commerce");
-        acme.setSlug("acme-commerce");
-        acme.setDescription("Primary global e-commerce and order fulfillment tenant.");
-        acme.setSettingsJson("{\"timezone\":\"UTC\",\"defaultRetryAttempts\":3,\"alertOnFailure\":true}");
-        acme = orgRepo.save(acme);
+        Organization bharat = new Organization();
+        bharat.setName("Bharat Commerce Pvt. Ltd.");
+        bharat.setSlug("bharat-commerce");
+        bharat.setDescription("Primary Indian e-commerce and order fulfillment tenant.");
+        bharat.setSettingsJson("{\"timezone\":\"Asia/Kolkata\",\"defaultRetryAttempts\":3,\"alertOnFailure\":true}");
+        bharat = orgRepo.save(bharat);
 
-        Organization vertex = new Organization();
-        vertex.setName("Vertex FinOps");
-        vertex.setSlug("vertex-finops");
-        vertex.setDescription("Secondary financial operations tenant demonstrating strict org isolation.");
-        vertex.setSettingsJson("{\"timezone\":\"UTC\",\"defaultRetryAttempts\":4,\"alertOnFailure\":true}");
-        vertex = orgRepo.save(vertex);
+        Organization vayu = new Organization();
+        vayu.setName("Vayu FinOps India");
+        vayu.setSlug("vayu-finops");
+        vayu.setDescription("Secondary financial operations tenant demonstrating strict org isolation.");
+        vayu.setSettingsJson("{\"timezone\":\"Asia/Kolkata\",\"defaultRetryAttempts\":4,\"alertOnFailure\":true}");
+        vayu = orgRepo.save(vayu);
 
-        // 3. Users (password: NexFlow@123)
-        String hash = passwordEncoder.encode("NexFlow@123");
-        User superAdmin = createUser(acme, "superadmin@nexflow.io", hash, "Elena Vance", "Chief Platform Architect", Set.of(superAdminRole));
-        User admin = createUser(acme, "admin@nexflow.io", hash, "Marcus Chen", "Workflow Administrator", Set.of(adminRole));
-        User manager = createUser(acme, "manager@nexflow.io", hash, "Priya Sharma", "SRE & Workflow Manager", Set.of(managerRole));
-        User operator = createUser(acme, "operator@nexflow.io", hash, "Daniel Brooks", "Operations Specialist", Set.of(operatorRole));
-        createUser(vertex, "finops-admin@vertex.io", hash, "Hannah Patel", "Vertex Tenant Admin", Set.of(adminRole));
+        // 3. Users (password: BharatFlow@2027)
+        String hash = passwordEncoder.encode("BharatFlow@2027");
+        User superAdmin = createUser(bharat, "ananya.kulkarni@nexflow.in", hash, "Ananya Kulkarni", "Chief Platform Architect", Set.of(superAdminRole));
+        User admin = createUser(bharat, "rohan.deshmukh@nexflow.in", hash, "Rohan Deshmukh", "Workflow Administrator", Set.of(adminRole));
+        User manager = createUser(bharat, "priya.sharma@nexflow.in", hash, "Priya Sharma", "SRE & Workflow Manager", Set.of(managerRole));
+        User operator = createUser(bharat, "vikram.nair@nexflow.in", hash, "Vikram Nair", "Operations Specialist", Set.of(operatorRole));
+        createUser(vayu, "meera.patel@vayufinops.in", hash, "Meera Patel", "Vayu Tenant Admin", Set.of(adminRole));
 
         // 4. Retry Policies
         RetryPolicy fastTransient = savePolicy(null, "Fast Transient (3x / 1s / 2x)",
                 "Best for idempotent internal microservices and fast RPC calls.", 3, 1000L, 2.0, 15000L,
                 "TRANSIENT_SERVICE_ERROR,TIMEOUT");
-        RetryPolicy resilientPayment = savePolicy(acme, "Resilient Payment (4x / 2s / 2.5x)",
+        RetryPolicy resilientPayment = savePolicy(bharat, "Resilient Payment (4x / 2s / 2.5x)",
                 "Exponential backoff policy tuned for external payment gateways.", 4, 2000L, 2.5, 45000L,
                 "GATEWAY_TIMEOUT,RATE_LIMITED,STOCK_LOCK_CONFLICT");
         RetryPolicy strictNoRetry = savePolicy(null, "Strict No-Retry (1x)",
@@ -107,7 +107,7 @@ public class DataInitializer implements CommandLineRunner {
         // 5. Workflows
         // Workflow 1: Order Fulfillment Pipeline (parallel DAG branches + compensation!)
         Workflow orderWf = new Workflow();
-        orderWf.setOrganization(acme);
+        orderWf.setOrganization(bharat);
         orderWf.setCode("ORDER-FULFILLMENT");
         orderWf.setName("Order Fulfillment Pipeline");
         orderWf.setDescription("End-to-end e-commerce order orchestration with parallel inventory and fraud checks, invoice generation, and customer notification.");
@@ -140,7 +140,7 @@ public class DataInitializer implements CommandLineRunner {
 
         // Workflow 2: Customer Onboarding & KYC (Manual Operator Step)
         Workflow kycWf = new Workflow();
-        kycWf.setOrganization(acme);
+        kycWf.setOrganization(bharat);
         kycWf.setCode("CUSTOMER-KYC");
         kycWf.setName("Customer Onboarding & KYC");
         kycWf.setDescription("Regulated onboarding workflow combining automated intake checks with a manual compliance verification step assigned to Operators.");
@@ -163,7 +163,7 @@ public class DataInitializer implements CommandLineRunner {
 
         // Workflow 3: Nightly Revenue Reconciliation (Scheduled cron)
         Workflow reconWf = new Workflow();
-        reconWf.setOrganization(acme);
+        reconWf.setOrganization(bharat);
         reconWf.setCode("REVENUE-RECON");
         reconWf.setName("Nightly Revenue Reconciliation");
         reconWf.setDescription("Automated daily ledger extraction, balance verification, tax summary generation, and immutable archive.");
@@ -179,7 +179,7 @@ public class DataInitializer implements CommandLineRunner {
         reconWf = workflowRepo.save(reconWf);
 
         WorkflowVersion reconV1 = createVersion(reconWf, 1, WorkflowVersionStatus.PUBLISHED,
-                "Scheduled 02:00 UTC financial reconciliation", "99ac3f7212b6e100", admin, Instant.now().minus(9, ChronoUnit.DAYS));
+                "Scheduled 02:00 IST financial reconciliation", "99ac3f7212b6e100", admin, Instant.now().minus(9, ChronoUnit.DAYS));
         WorkflowStep r1 = addStep(reconV1, "LEDGER_EXTRACT", "Extract Ledger", 1, StepType.AUTOMATIC, "ledger.extract", "EXTRACT_PURGE", fastTransient, null, null, List.of());
         WorkflowStep r2 = addStep(reconV1, "BALANCE_RECON", "Validate Balances", 2, StepType.AUTOMATIC, "balance.reconcile", "RECON_MARK_STALE", fastTransient, null, null, List.of(r1));
         WorkflowStep r3 = addStep(reconV1, "TAX_SUMMARY", "Generate Tax Summary", 3, StepType.AUTOMATIC, "tax.summarize", "TAX_SUMMARY_VOID", fastTransient, null, null, List.of(r2));
@@ -189,7 +189,7 @@ public class DataInitializer implements CommandLineRunner {
 
         // Workflow 4: Draft workflow
         Workflow refundWf = new Workflow();
-        refundWf.setOrganization(acme);
+        refundWf.setOrganization(bharat);
         refundWf.setCode("REFUND-RECOVERY");
         refundWf.setName("Refund & Chargeback Recovery");
         refundWf.setDescription("Draft template for handling disputed chargebacks and executing audited refunds.");
@@ -213,61 +213,61 @@ public class DataInitializer implements CommandLineRunner {
         List<WorkflowStep> kycSteps = new ArrayList<>(kycV1.getSteps());
         List<WorkflowStep> reconSteps = new ArrayList<>(reconV1.getSteps());
 
-        seedCompletedExecution(orderWf, orderV2, acme, manager, "EX-1001A", TriggerType.API, orderSteps,
-                Instant.now().minus(5, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88210\",\"amount\":429.50,\"currency\":\"USD\"}", 1420L);
-        seedCompletedExecution(reconWf, reconV1, acme, null, "EX-1002B", TriggerType.SCHEDULED, reconSteps,
-                Instant.now().minus(4, ChronoUnit.DAYS), "{\"window\":\"2026-12-26\",\"ledger\":\"GLOBAL\"}", 2180L);
-        seedCompletedExecution(orderWf, orderV2, acme, admin, "EX-1003C", TriggerType.MANUAL, orderSteps,
-                Instant.now().minus(3, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88401\",\"amount\":1190.00,\"currency\":\"USD\"}", 1640L);
-        seedCompletedExecution(reconWf, reconV1, acme, null, "EX-1004D", TriggerType.SCHEDULED, reconSteps,
-                Instant.now().minus(2, ChronoUnit.DAYS), "{\"window\":\"2026-12-28\",\"ledger\":\"GLOBAL\"}", 1995L);
-        seedCompletedExecution(orderWf, orderV2, acme, manager, "EX-1005E", TriggerType.API, orderSteps,
-                Instant.now().minus(1, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88712\",\"amount\":89.99,\"currency\":\"USD\"}", 1210L);
-        seedCompletedExecution(kycWf, kycV1, acme, admin, "EX-1006F", TriggerType.MANUAL, kycSteps,
-                Instant.now().minus(18, ChronoUnit.HOURS), "{\"applicant\":\"Northstar Retail Ltd\",\"tier\":\"ENTERPRISE\"}", 8420L);
-        seedCompletedExecution(orderWf, orderV2, acme, manager, "EX-1007G", TriggerType.API, orderSteps,
-                Instant.now().minus(6, ChronoUnit.HOURS), "{\"orderId\":\"ORD-89004\",\"amount\":760.00,\"currency\":\"EUR\"}", 1380L);
-        seedCompletedExecution(reconWf, reconV1, acme, null, "EX-1008H", TriggerType.SCHEDULED, reconSteps,
-                Instant.now().minus(3, ChronoUnit.HOURS), "{\"window\":\"2026-12-30\",\"ledger\":\"GLOBAL\"}", 2040L);
+        seedCompletedExecution(orderWf, orderV2, bharat, manager, "EX-1001A", TriggerType.API, orderSteps,
+                Instant.now().minus(5, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88210\",\"amount\":34290.00,\"currency\":\"INR\"}", 1420L);
+        seedCompletedExecution(reconWf, reconV1, bharat, null, "EX-1002B", TriggerType.SCHEDULED, reconSteps,
+                Instant.now().minus(4, ChronoUnit.DAYS), "{\"window\":\"2026-12-26\",\"ledger\":\"INDIA\"}", 2180L);
+        seedCompletedExecution(orderWf, orderV2, bharat, admin, "EX-1003C", TriggerType.MANUAL, orderSteps,
+                Instant.now().minus(3, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88401\",\"amount\":91900.00,\"currency\":\"INR\"}", 1640L);
+        seedCompletedExecution(reconWf, reconV1, bharat, null, "EX-1004D", TriggerType.SCHEDULED, reconSteps,
+                Instant.now().minus(2, ChronoUnit.DAYS), "{\"window\":\"2026-12-28\",\"ledger\":\"INDIA\"}", 1995L);
+        seedCompletedExecution(orderWf, orderV2, bharat, manager, "EX-1005E", TriggerType.API, orderSteps,
+                Instant.now().minus(1, ChronoUnit.DAYS), "{\"orderId\":\"ORD-88712\",\"amount\":7499.00,\"currency\":\"INR\"}", 1210L);
+        seedCompletedExecution(kycWf, kycV1, bharat, admin, "EX-1006F", TriggerType.MANUAL, kycSteps,
+                Instant.now().minus(18, ChronoUnit.HOURS), "{\"applicant\":\"Swadesh Retail Pvt. Ltd.\",\"tier\":\"ENTERPRISE\"}", 8420L);
+        seedCompletedExecution(orderWf, orderV2, bharat, manager, "EX-1007G", TriggerType.API, orderSteps,
+                Instant.now().minus(6, ChronoUnit.HOURS), "{\"orderId\":\"ORD-89004\",\"amount\":62500.00,\"currency\":\"INR\"}", 1380L);
+        seedCompletedExecution(reconWf, reconV1, bharat, null, "EX-1008H", TriggerType.SCHEDULED, reconSteps,
+                Instant.now().minus(3, ChronoUnit.HOURS), "{\"window\":\"2026-12-30\",\"ledger\":\"INDIA\"}", 2040L);
 
         // Failed execution (for Failed Tasks recovery console!)
-        WorkflowExecution failedExec = seedFailedExecution(orderWf, orderV2, acme, manager, "EX-1009F",
+        WorkflowExecution failedExec = seedFailedExecution(orderWf, orderV2, bharat, manager, "EX-1009F",
                 orderSteps, 2, "GATEWAY_TIMEOUT", "Payment gateway timed out after 4 retry attempts (HTTP 504).",
                 Instant.now().minus(2, ChronoUnit.HOURS));
 
         // Second failed execution at Invoice Generation
-        seedFailedExecution(orderWf, orderV2, acme, admin, "EX-1010F",
+        seedFailedExecution(orderWf, orderV2, bharat, admin, "EX-1010F",
                 orderSteps, 4, "TEMPLATE_ENGINE_ERROR", "Invoice PDF renderer unavailable during peak batch.",
                 Instant.now().minus(50, ChronoUnit.MINUTES));
 
         // Compensated execution (demonstrates Saga rollback history)
-        seedCompensatedExecution(orderWf, orderV2, acme, manager, "EX-1011C", orderSteps,
+        seedCompensatedExecution(orderWf, orderV2, bharat, manager, "EX-1011C", orderSteps,
                 Instant.now().minus(8, ChronoUnit.HOURS));
 
         // Waiting Manual execution (Operator queue!)
-        WorkflowExecution waitingExec = seedWaitingManualExecution(kycWf, kycV1, acme, admin, operator,
+        WorkflowExecution waitingExec = seedWaitingManualExecution(kycWf, kycV1, bharat, admin, operator,
                 "EX-1012M", kycSteps, Instant.now().minus(25, ChronoUnit.MINUTES));
 
         // 7. Audit Logs
-        seedAudit(acme, superAdmin, "ORG_CREATED", "ORGANIZATION", String.valueOf(acme.getId()),
-                "Provisioned organization Acme Global Commerce", Instant.now().minus(15, ChronoUnit.DAYS));
-        seedAudit(acme, admin, "WORKFLOW_CREATED", "WORKFLOW", String.valueOf(orderWf.getId()),
+        seedAudit(bharat, superAdmin, "ORG_CREATED", "ORGANIZATION", String.valueOf(bharat.getId()),
+                "Provisioned organization Bharat Commerce Pvt. Ltd.", Instant.now().minus(15, ChronoUnit.DAYS));
+        seedAudit(bharat, admin, "WORKFLOW_CREATED", "WORKFLOW", String.valueOf(orderWf.getId()),
                 "Created workflow Order Fulfillment Pipeline (ORDER-FULFILLMENT) v1", Instant.now().minus(14, ChronoUnit.DAYS));
-        seedAudit(acme, admin, "WORKFLOW_UPDATED", "WORKFLOW", String.valueOf(orderWf.getId()),
+        seedAudit(bharat, admin, "WORKFLOW_UPDATED", "WORKFLOW", String.valueOf(orderWf.getId()),
                 "Published v2 with parallel Inventory Check & Fraud Risk Check DAG branches", Instant.now().minus(7, ChronoUnit.DAYS));
-        seedAudit(acme, admin, "WORKFLOW_ACTIVATED", "WORKFLOW", String.valueOf(kycWf.getId()),
+        seedAudit(bharat, admin, "WORKFLOW_ACTIVATED", "WORKFLOW", String.valueOf(kycWf.getId()),
                 "Activated Customer Onboarding & KYC workflow v1", Instant.now().minus(10, ChronoUnit.DAYS));
-        seedAudit(acme, manager, "EXECUTION_COMPENSATED", "EXECUTION", "EX-1011C",
+        seedAudit(bharat, manager, "EXECUTION_COMPENSATED", "EXECUTION", "EX-1011C",
                 "Executed reverse-order compensation on PAYMENT_VERIFY & INVENTORY_CHECK", Instant.now().minus(8, ChronoUnit.HOURS));
-        seedAudit(acme, manager, "EXECUTION_STARTED", "EXECUTION", "EX-1009F",
+        seedAudit(bharat, manager, "EXECUTION_STARTED", "EXECUTION", "EX-1009F",
                 "Triggered Order Fulfillment Pipeline v2 for ORD-89122", Instant.now().minus(2, ChronoUnit.HOURS));
-        seedAudit(acme, admin, "USER_CREATED", "USER", String.valueOf(operator.getId()),
-                "Assigned OPERATOR role to operator@nexflow.io", Instant.now().minus(12, ChronoUnit.DAYS));
+        seedAudit(bharat, admin, "USER_CREATED", "USER", String.valueOf(operator.getId()),
+                "Assigned OPERATOR role to vikram.nair@nexflow.in", Instant.now().minus(12, ChronoUnit.DAYS));
 
         // 8. In-app Notifications
         for (User recipient : List.of(superAdmin, admin, manager)) {
             Notification n1 = new Notification();
-            n1.setOrganization(acme);
+            n1.setOrganization(bharat);
             n1.setRecipient(recipient);
             n1.setSeverity(NotificationSeverity.ERROR);
             n1.setType(NotificationType.WORKFLOW_FAILED);
@@ -277,7 +277,7 @@ public class DataInitializer implements CommandLineRunner {
             notificationRepo.save(n1);
 
             Notification n2 = new Notification();
-            n2.setOrganization(acme);
+            n2.setOrganization(bharat);
             n2.setRecipient(recipient);
             n2.setSeverity(NotificationSeverity.WARNING);
             n2.setType(NotificationType.WORKFLOW_COMPENSATED);
@@ -290,7 +290,7 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         Notification opTask = new Notification();
-        opTask.setOrganization(acme);
+        opTask.setOrganization(bharat);
         opTask.setRecipient(operator);
         opTask.setSeverity(NotificationSeverity.INFO);
         opTask.setType(NotificationType.MANUAL_TASK_ASSIGNED);
@@ -416,7 +416,7 @@ public class DataInitializer implements CommandLineRunner {
         exec.setTriggerType(TriggerType.API);
         exec.setStatus(ExecutionStatus.FAILED);
         exec.setIdempotencyKey("IDEM-" + key);
-        exec.setContextJson("{\"orderId\":\"ORD-89122\",\"amount\":549.00,\"currency\":\"USD\"}");
+        exec.setContextJson("{\"orderId\":\"ORD-89122\",\"amount\":44900.00,\"currency\":\"INR\"}");
         exec.setErrorSummary(failMsg);
         exec.setStartedAt(start);
         exec.setCompletedAt(start.plusSeconds(18));
@@ -478,7 +478,7 @@ public class DataInitializer implements CommandLineRunner {
         exec.setTriggerType(TriggerType.API);
         exec.setStatus(ExecutionStatus.COMPENSATED);
         exec.setIdempotencyKey("IDEM-" + key);
-        exec.setContextJson("{\"orderId\":\"ORD-88901\",\"amount\":299.00,\"currency\":\"USD\"}");
+        exec.setContextJson("{\"orderId\":\"ORD-88901\",\"amount\":24900.00,\"currency\":\"INR\"}");
         exec.setErrorSummary("Compensated cleanly after invoice generation failed.");
         exec.setStartedAt(start);
         exec.setCompletedAt(start.plusSeconds(6));
@@ -518,7 +518,7 @@ public class DataInitializer implements CommandLineRunner {
         exec.setTriggerType(TriggerType.MANUAL);
         exec.setStatus(ExecutionStatus.WAITING_MANUAL);
         exec.setIdempotencyKey("IDEM-" + key);
-        exec.setContextJson("{\"applicant\":\"Helios Logistics Corp\",\"country\":\"US\",\"tier\":\"ENTERPRISE\"}");
+        exec.setContextJson("{\"applicant\":\"Surya Logistics Pvt. Ltd.\",\"country\":\"IN\",\"tier\":\"ENTERPRISE\"}");
         exec.setStartedAt(start);
         exec = executionRepo.save(exec);
 

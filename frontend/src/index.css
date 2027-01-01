@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply bg-[#F4F7FB] text-slate-900 font-sans;
+    @apply bg-[#F6F7FB] text-slate-900 font-sans;
   }
 
   * {

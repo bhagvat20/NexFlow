@@ -5,17 +5,17 @@ import { useAuth } from '../context/AuthContext';
 import { extractErrorMessage } from '../lib/api';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Super Admin', email: 'superadmin@nexflow.io', note: 'All orgs, settings, workflows' },
-  { role: 'Administrator', email: 'admin@nexflow.io', note: 'Design workflows & retry policies' },
-  { role: 'Workflow Manager', email: 'manager@nexflow.io', note: 'Monitor, retry & compensate' },
-  { role: 'Operator', email: 'operator@nexflow.io', note: 'Execute manual KYC tasks' },
+  { role: 'Super Admin (Ananya)', email: 'ananya.kulkarni@nexflow.in', note: 'All orgs, settings, workflows' },
+  { role: 'Admin (Rohan)', email: 'rohan.deshmukh@nexflow.in', note: 'Design workflows & retry policies' },
+  { role: 'Manager (Priya)', email: 'priya.sharma@nexflow.in', note: 'Monitor, retry & compensate' },
+  { role: 'Operator (Vikram)', email: 'vikram.nair@nexflow.in', note: 'Execute manual KYC tasks' },
 ];
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('superadmin@nexflow.io');
-  const [password, setPassword] = useState('NexFlow@123');
+  const [email, setEmail] = useState('ananya.kulkarni@nexflow.in');
+  const [password, setPassword] = useState('BharatFlow@2027');
   const [showPwd, setShowPwd] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,16 +38,16 @@ export const LoginPage: React.FC = () => {
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-12">
       {/* Left Enterprise Brand Panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-navy-900 p-12 text-white lg:col-span-6 lg:flex">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal-500/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-navy-950 shadow-lg">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-lg">
             <Workflow className="h-6 w-6" />
           </div>
           <div>
             <div className="text-xl font-extrabold tracking-tight">NexFlow</div>
-            <div className="text-xs font-medium uppercase tracking-widest text-teal-400">
+            <div className="text-xs font-medium uppercase tracking-widest text-indigo-300">
               Enterprise Workflow Engine
             </div>
           </div>
@@ -90,7 +90,7 @@ export const LoginPage: React.FC = () => {
       </div>
 
       {/* Right Login Panel */}
-      <div className="flex flex-col justify-center bg-slate-50 px-6 py-12 sm:px-12 lg:col-span-6 lg:px-16">
+      <div className="flex flex-col justify-center bg-[#F6F7FB] px-6 py-12 sm:px-12 lg:col-span-6 lg:px-16">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
@@ -122,7 +122,7 @@ export const LoginPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="input"
-                placeholder="name@company.com"
+                placeholder="name@bharatcommerce.in"
               />
             </div>
 
@@ -165,7 +165,7 @@ export const LoginPage: React.FC = () => {
           <div className="mt-6">
             <div className="mb-2.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
               <span>Demo Accounts</span>
-              <span className="font-mono text-[11px] normal-case text-slate-400">Password: NexFlow@123</span>
+              <span className="font-mono text-[11px] normal-case text-slate-400">Password: BharatFlow@2027</span>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {DEMO_ACCOUNTS.map((acc) => (
@@ -174,7 +174,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setEmail(acc.email);
-                    setPassword('NexFlow@123');
+                    setPassword('BharatFlow@2027');
                   }}
                   className={`rounded-lg border px-3 py-2 text-left transition ${
                     email === acc.email

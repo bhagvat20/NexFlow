@@ -25,10 +25,10 @@ interface TableData {
 }
 
 const SAMPLE_QUERIES = [
-  { label: 'All Workflows', sql: 'SELECT id, name, status, trigger_type, created_at FROM workflows ORDER BY id' },
-  { label: 'Recent Executions', sql: 'SELECT id, workflow_id, status, started_at, finished_at FROM workflow_executions ORDER BY id DESC LIMIT 20' },
-  { label: 'Users & Roles', sql: 'SELECT id, email, full_name, active, created_at FROM users ORDER BY id' },
-  { label: 'Audit Logs', sql: 'SELECT id, action, entity_type, entity_id, created_at FROM audit_logs ORDER BY id DESC LIMIT 20' },
+  { label: 'All Workflows', sql: 'SELECT id, code, name, category, status, created_at FROM workflows ORDER BY id' },
+  { label: 'Recent Executions', sql: 'SELECT id, execution_key, workflow_id, status, trigger_type, started_at, completed_at FROM workflow_executions ORDER BY id DESC LIMIT 20' },
+  { label: 'Users & Roles', sql: 'SELECT id, email, full_name, job_title, active, created_at FROM users ORDER BY id' },
+  { label: 'Audit Logs', sql: 'SELECT id, action, actor_email, entity_type, summary, created_at FROM audit_logs ORDER BY id DESC LIMIT 20' },
 ];
 
 export const DatabaseExplorerPage: React.FC = () => {
